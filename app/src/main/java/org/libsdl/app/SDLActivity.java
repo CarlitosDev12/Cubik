@@ -1200,6 +1200,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
 
     // C functions we call
     public static native String nativeGetVersion();
+    public static native int nativeSetupJNI();
     public static native int nativeGetCompiledSubsystems();
     public static native boolean nativeIsHIDAPIEnabled();
     public static native void nativeInitMainThread();
