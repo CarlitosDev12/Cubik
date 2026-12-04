@@ -454,7 +454,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
             }
 
             if (Build.VERSION.SDK_INT >= 36 /* Android 16 */ && mDisplay.isHdrSdrRatioAvailable()) {
-                float highest = mDisplay.getHighestHdrSdrRatio();
+                float highest = 1.0f;
                 if (highest > 1.0f) {
                     if (headroom > 1.0f) {
                         // Use the minimum of our estimate and the highest possible headroom
@@ -534,7 +534,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
 
         mDesiredHDRHeadroom = headroom;
-        setDesiredHdrHeadroom(headroom);
+        // setDesiredHdrHeadroom(headroom);
 
         boolean active = (headroom > 1.01f);
         if (active != mHDRActive) {
