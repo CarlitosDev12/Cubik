@@ -4,13 +4,13 @@ plugins {
 
 android {
     namespace 'com.desoft.cubik'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.desoft.cubik"
         ndkVersion "26.1.10909125"
         minSdk 24
-        targetSdk 34
+        targetSdk 35
         versionCode 1
         versionName "1.0.0"
 
