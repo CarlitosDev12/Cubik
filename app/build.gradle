@@ -43,12 +43,13 @@ android {
     
     sourceSets {
         main {
-            // Indicar explícitamente a Gradle dónde buscar la salida de CMake
+            // Incluir la ruta donde colocaste los archivos Java de SDL3
+            java.srcDirs += ['src/main/java']
             jniLibs.srcDirs += ['build/intermediates/cmake/debug/obj']
         }
     }
 }
 
 dependencies {
-    // Al ser C++ puro con ANativeActivity, no necesitas dependencias pesadas de UI
+    // SDL3 maneja su propia capa de actividad de Java mediante los fuentes añadidos
 }
