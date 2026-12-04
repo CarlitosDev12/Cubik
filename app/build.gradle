@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId "com.desoft.cubik"
         ndkVersion "26.1.10909125"
-        minSdk 21
+        minSdk 24
         targetSdk 34
         versionCode 1
         versionName "1.0.0"
