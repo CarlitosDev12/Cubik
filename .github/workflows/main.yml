@@ -18,6 +18,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      # --- AÑADE ESTE PASO PARA INSTALAR LA API 35 ---
+      - name: Install Android SDK platform 35
+        run: |
+          echo "y" | sdkmanager "platforms;android-35"
+
       - name: Run build with gradle
         run: gradle clean build
 
