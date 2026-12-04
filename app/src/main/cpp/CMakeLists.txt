@@ -21,6 +21,7 @@ add_library(
     cubik
     SHARED
     main.cpp
+    vkEngine.cpp
 )
 
 target_include_directories(cubik PRIVATE
