@@ -41,4 +41,4 @@ target_link_libraries(
     ${android-lib}
     SDL3::SDL3
 )
-// Build fix timestamp: Sat Dec  5 09:04:13 -03 2026
+# Build fix timestamp: Sat Dec  5 09:04:13 -03 2026
