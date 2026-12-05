@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
       }
     }
   }
-
+  //
   // Limpieza al cerrar
   try
   {
