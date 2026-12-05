@@ -439,9 +439,6 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
                                       String.valueOf(SDL_MINOR_VERSION) + "." +
                                       String.valueOf(SDL_MICRO_VERSION);
             String version = nativeGetVersion();
-
-            public static native int nativeSetupJNI();
-
             if (!version.equals(expected_version)) {
                 mBrokenLibraries = true;
                 errorMsgBrokenLib = "SDL C/Java version mismatch (expected " + expected_version + ", got " + version + ")";
