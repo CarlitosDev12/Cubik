@@ -16,7 +16,10 @@ class SDLAudioManager {
     protected static Context mContext;
 
     private static AudioDeviceCallback mAudioDeviceCallback;
-
+    
+   public static void addAudioDevice(boolean isRecording, String name, int deviceId) {
+   }
+   
     static void initialize() {
         mAudioDeviceCallback = null;
 
