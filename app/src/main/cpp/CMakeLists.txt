@@ -17,6 +17,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(VulkanHeaders)
 
+# 3. Compilar libmain.so con main.cpp y vkEngine.cpp
 add_library(
     main
     SHARED
