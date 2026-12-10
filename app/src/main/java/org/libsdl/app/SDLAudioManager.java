@@ -121,7 +121,7 @@ class SDLAudioManager {
         }
     }
 
-    static native int nativeSetupJNI();
+    static native void nativeSetupJNI();
 
     static native void nativeRemoveAudioDevice(boolean recording, int deviceId);
 
