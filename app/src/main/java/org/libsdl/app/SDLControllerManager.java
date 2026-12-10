@@ -32,10 +32,10 @@ public class SDLControllerManager
     static native int nativeSetupJNI();
 
     static native void nativeAddJoystick(int device_id, String name, String desc,
-                                                int vendor_id, int product_id,
-                                                int button_mask,
-                                                int naxes, int axis_mask, int nhats, boolean can_rumble, boolean has_rgb_led,
-                                                boolean has_accelerometer, boolean has_gyroscope);
+                                         int vendor_id, int product_id, int button_mask,
+                                         int naxes, int axis_mask, int nhats,
+                                         boolean relative_mouse);
+
     static native void nativeRemoveJoystick(int device_id);
     static native void nativeAddHaptic(int device_id, String name);
     static native void nativeRemoveHaptic(int device_id);
@@ -299,8 +299,8 @@ class SDLJoystickHandler {
                     mJoysticks.add(joystick);
                     SDLControllerManager.nativeAddJoystick(joystick.device_id, joystick.name, joystick.desc,
                             getVendorId(joystickDevice), getProductId(joystickDevice),
-                            getButtonMask(joystickDevice), joystick.axes.size(), getAxisMask(joystick.axes), joystick.hats.size()/2, can_rumble, has_rgb_led,
-                            has_accelerometer, has_gyroscope);
+                            getButtonMask(joystickDevice), joystick.axes.size(), getAxisMask(joystick.axes),
+                            joystick.hats.size() / 2, has_accelerometer);
                 }
             }
         }
