@@ -18,13 +18,13 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(VulkanHeaders)
 
 add_library(
-    cubik
+    main
     SHARED
     main.cpp
     vkEngine.cpp
 )
 
-target_include_directories(cubik PRIVATE
+target_include_directories(main PRIVATE
     .
     ${vulkanheaders_SOURCE_DIR}/include
 )
@@ -35,11 +35,9 @@ find_library(vulkan-lib vulkan)
 find_library(android-lib android)
 
 target_link_libraries(
-    cubik
+    main
     ${log-lib}
     ${vulkan-lib}
     ${android-lib}
     SDL3::SDL3
 )
-# Build fix timestamp: Sat Dec  5 09:04:13 -03 2026
-# Rebuild trigger: Sat Dec  5 09:38:52 -03 2026
