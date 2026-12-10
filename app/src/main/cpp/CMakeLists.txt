@@ -3,10 +3,10 @@ project("cubik")
 
 include(FetchContent)
 
-# 1. Descargar SDL3 automáticamente
+# 1. Descargar SDL3 3.4.14 automáticamente
 FetchContent_Declare(
     SDL3
-    URL https://github.com/libsdl-org/SDL/releases/download/release-3.2.0/SDL3-3.2.0.tar.gz
+    URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.14/SDL3-3.4.14.tar.gz
 )
 FetchContent_MakeAvailable(SDL3)
 
