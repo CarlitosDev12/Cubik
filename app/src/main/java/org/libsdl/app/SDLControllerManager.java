@@ -40,9 +40,9 @@ public class SDLControllerManager
     static native void nativeAddHaptic(int device_id, String name);
     static native void nativeRemoveHaptic(int device_id);
 
-    public static native boolean onNativePadDown(int deviceId, int keyCode);
+    public static native boolean onNativePadDown(int deviceId, int keyCode, int action);
     
-    public static native boolean onNativePadUp(int deviceId, int keyCode);
+    public static native boolean onNativePadUp(int deviceId, int keyCode, int action);
 
     static native void onNativeJoy(int device_id, int axis,
                                           float value);
