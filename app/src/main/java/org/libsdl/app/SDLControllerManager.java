@@ -32,18 +32,15 @@ public class SDLControllerManager
     static native void nativeSetupJNI();
 
     static native void nativeAddJoystick(int device_id, String name, String desc,
-                                         int vendor_id, int product_id, int button_mask,
-                                         int naxes, int axis_mask, int nhats,
-                                         boolean relative_mouse);
-
+                                                int vendor_id, int product_id,
+                                                int button_mask,
+                                                int naxes, int axis_mask, int nhats, boolean can_rumble, boolean has_rgb_led,
+                                                boolean has_accelerometer, boolean has_gyroscope);
     static native void nativeRemoveJoystick(int device_id);
     static native void nativeAddHaptic(int device_id, String name);
     static native void nativeRemoveHaptic(int device_id);
-
-    public static native boolean onNativePadDown(int deviceId, int keyCode, int action);
-    
-    public static native boolean onNativePadUp(int deviceId, int keyCode, int action);
-
+    static public native boolean onNativePadDown(int device_id, int keycode, int scancode);
+    static public native boolean onNativePadUp(int device_id, int keycode, int scancode);
     static native void onNativeJoy(int device_id, int axis,
                                           float value);
     static native void onNativeHat(int device_id, int hat_id,
@@ -299,8 +296,8 @@ class SDLJoystickHandler {
                     mJoysticks.add(joystick);
                     SDLControllerManager.nativeAddJoystick(joystick.device_id, joystick.name, joystick.desc,
                             getVendorId(joystickDevice), getProductId(joystickDevice),
-                            getButtonMask(joystickDevice), joystick.axes.size(), getAxisMask(joystick.axes),
-                            joystick.hats.size() / 2, has_accelerometer);
+                            getButtonMask(joystickDevice), joystick.axes.size(), getAxisMask(joystick.axes), joystick.hats.size()/2, can_rumble, has_rgb_led,
+                            has_accelerometer, has_gyroscope);
                 }
             }
         }
