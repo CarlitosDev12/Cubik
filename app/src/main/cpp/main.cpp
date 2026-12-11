@@ -6,7 +6,7 @@
 
 int main(int argc, char* argv[])
 {
-  if(SDL_Init(SDL_INIT_VIDEO))
+  if(!SDL_Init(SDL_INIT_VIDEO))
   {
     return -1;
   }
@@ -19,10 +19,10 @@ int main(int argc, char* argv[])
     return -1;
   }
 
-  int sdlWindowHeigth = 0;
-  int sdlWindowWeight = 0;
+  int sdlWindowHeight = 0;
+  int sdlWindowWidth = 0;
 
-  SDL_GetWindowSizeInPixels(sdlWindow, &sdlWindowHeigth, &sdlWindowWeight);
+  SDL_GetWindowSizeInPixels(sdlWindow, &sdlWindowWidth, &sdlWindowHeight);
 
   SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "SDL Info", "La ventana inicio correctamente!", sdlWindow);
 
