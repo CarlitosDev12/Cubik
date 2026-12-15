@@ -28,7 +28,7 @@ void vkInit(struct vkEngine* vkEng, SDL_Window* sdlWindow)
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "SDL Info", "[error]: No se pudo crear superficie de Vulkan", sdlWindow);
   }
 
-  vkEng->vkSurface = vkRawSurface;
+  vkEng->vkSurface = vk::SurfaceKHR(vkRawSurface);
 
   std::vector<vk::PhysicalDevice> vkPhysicalDevices = vkEng->vkInstance.enumeratePhysicalDevices();
 
