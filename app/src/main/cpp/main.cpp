@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
   struct vkEngine vkEng{};
   try
   {
-    vkInit(&vkEng);
+    vkInit(&vkEng, sdlWindow);
   }
   catch(...)
   {
